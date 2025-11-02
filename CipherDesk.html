@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CipherDesk – Encryption Sandbox</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background:#0c0f10; color:#eee; text-align:center; padding:20px; }
+textarea { width:80%; height:100px; border:none; border-radius:10px; padding:10px; margin:10px 0; background:#111; color:#fff; }
+select,button { padding:10px 15px; border:none; border-radius:8px; background:#00bcd4; color:#fff; cursor:pointer; margin:5px; }
+#output { margin-top:15px; background:#111; padding:15px; border-radius:8px; width:80%; margin:auto; }
+</style>
+</head>
+<body>
+<h1>🔐 CipherDesk</h1>
+<p>Encrypt or decrypt your text using different cipher methods</p>
+<textarea id="input" placeholder="Enter message..."></textarea><br>
+<select id="method">
+  <option value="caesar">Caesar Cipher</option>
+  <option value="base64">Base64 Encode</option>
+  <option value="reverse">Reverse Cipher</option>
+</select>
+<button onclick="encrypt()">Encrypt</button>
+<button onclick="decrypt()">Decrypt</button>
+<div id="output"></div>
+<script>
+function encrypt(){
+  const method=document.getElementById('method').value;
+  const text=document.getElementById('input').value;
+  let result="";
+  if(method==="caesar"){
+    result=text.split('').map(ch=>String.fromCharCode(ch.charCodeAt(0)+3)).join('');
+  }else if(method==="base64"){
+    result=btoa(text);
+  }else if(method==="reverse"){
+    result=text.split('').reverse().join('');
+  }
+  document.getElementById('output').innerText="🔒 Encrypted: "+result;
+}
+function decrypt(){
+  const method=document.getElementById('method').value;
+  const text=document.getElementById('input').value;
+  let result="";
+  if(method==="caesar"){
+    result=text.split('').map(ch=>String.fromCharCode(ch.charCodeAt(0)-3)).join('');
+  }else if(method==="base64"){
+    result=atob(text);
+  }else if(method==="reverse"){
+    result=text.split('').reverse().join('');
+  }
+  document.getElementById('output').innerText="🔓 Decrypted: "+result;
+}
+</script>
+</body>
+</html>
